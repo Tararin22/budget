@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="budget.js" defer></script>
+    
+</head>
+<body>
+    <div>
+        <h1>ระบบสำหรับบันทึกรายรับ-รายจ่าย ส่วนบุคคล</h1>
+        <!-- บันทึกค่าใช้จ่าย รายการ วันที่ จำนวนเงิน ประเภท ตกลง ยกเลิก-->
+        <form id ="budget"> 
+            <label for="item">รายการ:</label>
+            <input type= "text" id = "item" name="item" required 
+            placeholder="กรุณากรอกรายรายการ" maxlength="100"> <!-- required บังคับให้ใส่ -->
+            <br><br>
+
+            <label for="date">วันที่:</label>
+            <input type="date" id="date" name="date" required>
+            <br><br>
+
+            <label for="time">เวลา:</label>
+            <input type="time" id="time" name="time" required>
+            <br><br>
+
+            <label for="amount">จำนวนเงิน:</label>
+            <input type= "number" id = "amount" name="amount" required step="1" min="0">
+            <br><br>
+
+            <label for="type">ประเภท:</label>
+            <input type="radio" id="type1" name="type" value="รายรับ" checked >
+
+            <label for="type1">รายรับ</label>
+            <input type="radio" id="type2" name="type" value="รายจ่าย">
+            <label for="type2">รายจ่าย</label>
+            <br><br> 
+            <input type="submit" value="ตกลง">
+            <input type="reset" value="ยกเลิก">
+        </form>
+    </div>
+    <br>-------------------------------------------------<br> 
+
+<!-- รายรับ -->
+    <div>
+        <h3>ส่วนที่ใช้แสดงผลรายรับทั้งหมด</h3>
+        <ul id="incomeList">
+<!-- รายการรายรับจะถูกเพิ่มที่นี่ -->
+        </ul>
+        <p id="totalIncome">
+        ยอดรวมรายรับ: 0 บาท
+    </p>
+    </div>
+
+<!-- รายจ่าย -->
+    <div>
+        <h3>ส่วนที่ใช้แสดงผลรายจ่ายทั้งหมด</h3>
+        <ul id="expenseList">
+<!-- รายการรายจ่ายจะถูกเพิ่มที่นี่ -->
+        </ul>
+        <p id="totalExpense">
+            ยอดรวมรายจ่าย: 0 บาท
+        </p>
+    </div>
+
+<!-- ยอดคงเหลือ -->
+    <div>
+        <h3>ส่วนที่ใช้แสดงผลยอดคงเหลือทั้งหมด</h3>
+        <p id="balance"> </p>
+    </div>
+
+</body>
+</html>
